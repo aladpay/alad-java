@@ -16,3 +16,7 @@ jobs:
           java-version: "17"
           cache: maven
       - run: mvn -B verify
+      - name: Compile examples
+        run: |
+          mvn -B -q dependency:build-classpath -Dmdep.outputFile=cp.txt
+          javac -Xlint:all -Werror -d "$RUNNER_TEMP/examples" -cp "target/classes:$(cat cp.txt)" examples/*.java

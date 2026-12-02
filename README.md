@@ -54,6 +54,17 @@ if (Webhook.isPaid(event)) {
 
 Webhooks are not yet signed — confirm with `getCheckout` before fulfilling.
 
+## Examples
+
+- [`examples/Quickstart.java`](examples/Quickstart.java) — create, fetch and verify.
+- [`examples/Shop.java`](examples/Shop.java) — a small web shop on the JDK `HttpServer` with a pay
+  button, success page, webhook handler and a `/verify` endpoint.
+
+```bash
+mvn -q package -DskipTests && mvn -q dependency:build-classpath -Dmdep.outputFile=cp.txt
+ALAD_API_KEY=lk_test_... PUBLIC_URL=https://your-tunnel.example   java -cp "target/classes:$(cat cp.txt)" examples/Shop.java
+```
+
 ## License
 
 MIT

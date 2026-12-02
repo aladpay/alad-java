@@ -1,3 +1,4 @@
 target/
 out/
 *.class
+cp.txt
